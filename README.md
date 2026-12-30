@@ -1,27 +1,24 @@
-# Página personal de Marcos Borunda
+# Marcos Borunda
 
-Código de [Marcos Borunda | IA para empresas](https://marcos-borunda-ia.elboru.chatgpt.site/).
+GitHub Actions publica la carpeta `dist/` en [marcosborunda.com](https://marcosborunda.com/) mediante GitHub Pages con cada actualización de `main`. Cloudflare administra el DNS. Los archivos de Sites corresponden al proyecto original.
 
-## Archivos
+## Edición y prueba
 
-- `dist/index.html`: contenido de la página.
-- `dist/style.css`: estilos y diseño adaptable.
-- `dist/app.js`: interacciones e idioma.
-- `dist/*.webp`: imágenes.
-- `.openai/hosting.json`: configuración del sitio en Sites.
+- Español en `dist/index.html` e inglés en `dist/en/index.html`. Mantén ambas versiones sincronizadas, incluidos títulos, enlaces, datos estructurados y textos para compartir.
+- Los estilos y el código son compartidos. Actualiza el parámetro de versión en los dos HTML al cambiar estos recursos. Si cambia el número de contacto, actualiza el enlace de WhatsApp en ambos idiomas. La tarjeta toma el teléfono de ese enlace.
+- Al agregar páginas, actualiza `dist/sitemap.xml` y los enlaces de idioma recíprocos.
+- Ejecuta `python3 -m http.server 8000 --directory dist` desde la raíz y abre http://localhost:8000/ y http://localhost:8000/en/. No se requiere compilación.
 
-## Ver la página localmente
+## Medición
 
-Con Python 3 instalado, ejecuta desde la raíz del repositorio:
+Cloudflare Web Analytics usa instalación manual en los dos HTML. No habilites a la vez la inyección automática.
 
-```sh
-python3 -m http.server 8000 --directory dist
-```
+Para Google Analytics 4, configura el identificador público del flujo web en `measurementId` en `dist/analytics.js`. La etiqueta solo se carga en el dominio principal con un identificador válido y tras la aceptación del visitante. El pie permite cambiar esa decisión.
 
-Abre http://localhost:8000 en tu navegador.
+- `click_whatsapp` mide la intención de abrir WhatsApp. No confirma mensajes enviados.
+- `save_contact` registra el clic para descargar la tarjeta, no la importación.
+- `click_hablemos` registra el acceso a contacto desde el encabezado principal.
+- `language_change` incluye `target_language`.
+- `view_service` se emite una vez por servicio por carga cuando al menos la mitad del título es visible. Incluye `service_name` (ai, automation, software).
 
-La página es estática y no requiere instalar dependencias ni compilar. Edita los archivos dentro de `dist/`.
-
-## Publicación
-
-El sitio actual está alojado en Sites. Este repositorio guarda una copia de su código; los cambios en GitHub no se publican automáticamente en Sites.
+Los cinco eventos llevan `page_language`. Para desglosar por parámetro, usa dimensiones personalizadas de evento en GA4. Comprueba los eventos en Tiempo real antes de marcar `click_whatsapp` como evento clave.
