@@ -2,7 +2,7 @@
 
 (() => {
   // The public GA4 web stream ID belongs here. No Google tag loads without it.
-  const measurementId = '';
+  const measurementId = 'G-S3BYFZ14WJ';
   if (!/^G-[A-Z0-9]+$/.test(measurementId) || location.hostname !== 'marcosborunda.com') return;
 
   const lang = document.documentElement.lang;
